@@ -1,0 +1,345 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg: #0a192f;
+  --color-accent: #4da3ff;
+  --color-text: #e8edf5;
+  --color-muted: #8fa3bf;
+  --color-card: #112240;
+  --nav-border: rgba(255, 255, 255, 0.08);
+  --nav-link: var(--color-muted);
+  --nav-link-hover: var(--color-text);
+  --nav-link-active: var(--color-accent);
+  --nav-link-bg-hover: rgba(255, 255, 255, 0.04);
+  --nav-link-bg-active: rgba(77, 163, 255, 0.08);
+}
+
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.header {
+  background: rgba(10, 25, 47, 0.98);
+  border-bottom: 1px solid var(--nav-border);
+}
+
+.header__back {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.header__back:hover {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.header__brand-tag {
+  color: var(--color-muted);
+}
+
+.site-nav {
+  background: rgba(10, 25, 47, 0.98);
+  border-top: 1px solid var(--nav-border);
+}
+
+.site-nav__link {
+  color: var(--nav-link);
+}
+
+.site-nav__link:hover {
+  color: var(--nav-link-hover);
+  background: var(--nav-link-bg-hover);
+}
+
+.site-nav__link--active {
+  color: var(--nav-link-active);
+  border-bottom-color: var(--nav-link-active);
+  background: var(--nav-link-bg-active);
+}
+
+.header__cta {
+  padding: 0.5rem 1.25rem;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.header__cta:hover {
+  background: #6bb5ff;
+  text-decoration: none;
+}
+
+.hero {
+  position: relative;
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://images.unsplash.com/photo-1520340358364-f9897d5931fc?auto=format&fit=crop&w=1400&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 25, 47, 0.7) 0%,
+    rgba(10, 25, 47, 0.92) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  max-width: 640px;
+}
+
+.hero h1 {
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--color-muted);
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.btn--primary:hover {
+  background: #6bb5ff;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.packages {
+  padding: 0;
+}
+
+.packages__intro {
+  color: var(--color-muted);
+}
+
+.page__lead {
+  color: var(--color-muted);
+}
+
+.contact.page {
+  text-align: center;
+  background: var(--color-card);
+  border-top: 1px solid var(--nav-border);
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+}
+
+.contact.page .page__inner {
+  width: 100%;
+}
+
+.packages__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.package {
+  position: relative;
+  background: var(--color-card);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.package:hover {
+  border-color: rgba(77, 163, 255, 0.3);
+  transform: translateY(-4px);
+}
+
+.package--featured {
+  border-color: rgba(77, 163, 255, 0.45);
+  box-shadow: 0 0 0 1px rgba(77, 163, 255, 0.15);
+  padding-top: 2.5rem;
+}
+
+.package__badge {
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.3rem 0.85rem;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.package h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+}
+
+.package__desc {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.55;
+}
+
+.package__price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 1.25rem;
+  line-height: 1.2;
+}
+
+.package__price--quote {
+  font-size: 1.35rem;
+}
+
+.package__list {
+  list-style: none;
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+
+.package__list li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.6rem;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.package__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.package .btn {
+  width: 100%;
+  text-align: center;
+}
+
+.package .btn:hover {
+  text-decoration: none;
+}
+
+.contact .page__lead {
+  margin-bottom: 2rem;
+}
+
+.contact__actions {
+  margin-bottom: 1.5rem;
+}
+
+.btn--whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #25d366;
+  color: #fff;
+}
+
+.btn--whatsapp:hover {
+  background: #20bd5a;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.btn__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.contact__info a {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 600px) {
+  .header__brand {
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none">
+  <rect width="400" height="250" fill="#e8e4df"/>
+  <path d="M80 165h240l-25-55h-45l-12-22H142l-12 22H85l-5 55z" stroke="#b0a99e" stroke-width="3" fill="#d4cfc8"/>
+  <circle cx="130" cy="165" r="22" stroke="#b0a99e" stroke-width="3" fill="#c8c2ba"/>
+  <circle cx="270" cy="165" r="22" stroke="#b0a99e" stroke-width="3" fill="#c8c2ba"/>
+  <text x="200" y="210" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#8a8278">Photo coming soon</text>
+</svg>
